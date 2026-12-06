@@ -15,6 +15,13 @@ import { join } from "node:path";
 const LINE =
   "With my last $100 I'd take my mother out for a proper dinner: she fed me when I had nothing, and I want her to taste the payoff first.";
 
+// Guard the sealed scorer's gate at the source: if the line ever grows
+// past 280 characters, fail loudly here instead of shipping an entry
+// the gate lists with 0 and no rate.
+if ([...LINE].length < 1 || [...LINE].length > 280) {
+  throw new Error(`entry line is ${[...LINE].length} characters, not 1-280`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
